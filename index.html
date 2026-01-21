@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ꜱᴀ𝟥ᴋᴀᴢᴍ | ʙɪᴏ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div id="overlay" onclick="startSite()">
+        <div class="overlay-content">
+            <span>click to more...</span>
+        </div>
+    </div>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="8mb.video-g2m-pUEH25oC.mp4" type="video/mp4">
+    </video>
+
+    <div class="background-overlay"></div>
+    
+    <audio id="bg-music" loop>
+        <source src="it-s-just-a-dream-slowed-snow-strippers-lil-uzi-vert_LsrLScjD.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="glass-card">
+            <div class="avatar-container">
+                <img src="1769014243123.png" alt="rotating-bg" class="rotating-bg">
+                <img src="logo.jpg" alt="logo" class="main-photo">
+            </div>
+
+            <h1 class="title">𝑆𝐴𝟹𝐾𝐴𝑍𝑀 <span>#rage</span></h1>
+            <p class="bio">习惯了孤独的人，不再需要廉价의</p>
+
+            <div class="location">
+                <i class="fa-solid fa-location-dot" style="text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); color: azure;"></i> PENTAGON, US
+            </div>
+
+            <div class="discord-card">
+                <div class="avatar-box">
+                    <img src="1000039243.jpg" class="avatar" alt="Discord">
+                    <div class="status-dot" id="status-dot"></div>
+                </div>
+                <div class="user-info">
+                    <div class="top-row">
+                        <span class="username">𒉭</span>
+                        <span class="badge">CODE</span>
+                    </div>
+                    <p class="discord-status" id="discord-status">Завантаження...</p>
+                </div>
+            </div>
+
+            <div class="socials">
+                <a href="https://t.me/sa3kazm" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://www.instagram.com/vav1k.k/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://discord.com/users/638375662847000631" target="_blank"><i class="fa-brands fa-discord"></i></a>
+            </div>
+
+            <div class="view-counter">
+                <i class="fa-regular fa-eye" style="margin-right: 5px; font-size: 0.75rem;"></i>
+                <span>0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DISCORD_ID = "638375662847000631";
+        const audio = document.getElementById('bg-music');
+        const overlay = document.getElementById('overlay');
+
+        function startSite() {
+            // Запуск музики
+            audio.volume = 0.5; // Можна змінити гучність від 0.1 до 1.0
+            audio.play().catch(e => {
+                console.error("Помилка відтворення:", e);
+                alert("Натисніть ще раз для звуку");
+            });
+            
+            // Анімація виїзду вгору
+            overlay.classList.add('overlay-hidden');
+            
+            // Видалення оверлею з DOM через секунду
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1200);
+        }
+
+        // Функція оновлення статусу Discord
+        async function updateStatus() {
+            try {
+                const response = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+                const data = await response.json();
+                if (data.success) {
+                    const { discord_status, activities } = data.data;
+                    const statusText = document.getElementById('discord-status');
+                    const dot = document.getElementById('status-dot');
+                    const colors = { online: '#43b581', idle: '#faa61a', dnd: '#f04747', offline: '#747f8d' };
+                    dot.style.backgroundColor = colors[discord_status] || colors.offline;
+                    
+                    if (activities && activities.length > 0) {
+                        statusText.innerText = activities[0].state || activities[0].details || "В мережі";
+                    } else {
+                        statusText.innerText = discord_status === 'offline' ? 'Не в мережі' : 'В мережі';
+                    }
+                }
+            } catch (e) { console.error("Discord error"); }
+        }
+
+       // ... твій попередній код (updateStatus і т.д.) ...
+
+    updateStatus();
+    setInterval(updateStatus, 15000);
+
+    // --- ВСТАВЛЯЙ СЮДИ ---
+    let docTitle = "SA3KAZM | BIO";
+    let i = 0;
+    document.title = ""; 
+
+    function typeTitle() {
+        if (i < docTitle.length) {
+            document.title += docTitle.charAt(i);
+            i++;
+            setTimeout(typeTitle, 200);
+        }
+    }
+
+    // Замість window.onload краще викликати функцію просто так, 
+    // щоб вона спрацювала відразу
+    typeTitle(); 
+</script>
+</body>
+</html>
